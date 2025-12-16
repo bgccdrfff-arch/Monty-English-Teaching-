@@ -1,0 +1,98 @@
+} else {
+                    startVocabularyQuiz('easy');
+                }
+            });
+            
+            picturesLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                if (currentLevel) {
+                    startPictureQuiz(currentLevel);
+                } else {
+                    startPictureQuiz('easy');
+                }
+            });
+            
+            resultsLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                // إذا كان هناك اختبار مكتمل، عرض النتائج
+                if (userAnswers.length > 0 || userPictureAnswers.length > 0) {
+                    showResults();
+                } else {
+                    alert('يرجى إكمال اختبار أولاً لعرض النتائج');
+                }
+            });
+            
+            // زر بدء التعلم
+            startLearningBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                startVocabularyQuiz('easy');
+            });
+            
+            // أزرار بدء المستويات
+            startLevelButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const level = button.dataset.level;
+                    startVocabularyQuiz(level);
+                });
+            });
+            
+            // أزرار بدء تحدي الصور
+            startPictureButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const level = button.dataset.level;
+                    startPictureQuiz(level);
+                });
+            });
+            
+            // أزرار التنقل في اختبار المفردات
+            prevBtn.addEventListener('click', () => {
+                if (currentQuestionIndex > 0) {
+                    currentQuestionIndex--;
+                    loadQuestion();
+                }
+            });
+            
+            nextBtn.addEventListener('click', () => {
+                const questions = vocabularyData[currentLevel];
+                if (currentQuestionIndex < questions.length - 1) {
+                    currentQuestionIndex++;
+                    loadQuestion();
+                }
+            });
+            
+            submitQuizBtn.addEventListener('click', showResults);
+            
+            // أزرار التنقل في اختبار الصور
+            prevPictureBtn.addEventListener('click', () => {
+                if (currentQuestionIndex > 0) {
+                    currentQuestionIndex--;
+                    loadPictureQuestion();
+                }
+            });
+            
+            nextPictureBtn.addEventListener('click', () => {
+                const questions = pictureData[currentLevel];
+                if (currentQuestionIndex < questions.length - 1) {
+                    currentQuestionIndex++;
+                    loadPictureQuestion();
+                }
+            });
+            
+            submitPictureQuizBtn.addEventListener('click', showResults);
+            
+            // أزرار النتائج
+            retryBtn.addEventListener('click', retryQuiz);
+            homeBtn.addEventListener('click', showHomeSection);
+        }
+
+        // تهيئة التطبيق
+        function init() {
+            showHomeSection();
+            setupEventListeners();
+        }
+
+        // بدء التطبيق عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
